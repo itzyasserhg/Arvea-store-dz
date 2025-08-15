@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>متجر Arvia — منتجات أصلية وعروض</title>
+  <meta name="description" content="متجر Arvia يعرض أفضل منتجات العطور والعناية بأسعار تنافسية. تسوق بسهولة بالعربية وادفع عند الاستلام.">
+  <meta property="og:title" content="متجر Arvia — منتجات أصلية وعروض" />
+  <meta property="og:description" content="تسوق عطور ومنتجات عناية أصلية. سلة تسوق سريعة، بحث، فلترة، وواجهة عربية 100%." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_DZ" />
+  <link rel="icon" href="images/icon.png">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#products">تخطي إلى المحتوى</a>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <img src="images/icon.png" alt="" class="logo" width="32" height="32" />
+        <h1 class="brand" aria-label="متجر أرفيا">متجر <span>Arvia</span></h1>
+      </div>
+      <div class="search-cart">
+        <label for="search" class="sr-only">ابحث عن منتج</label>
+        <input id="search" type="search" inputmode="search" autocomplete="off" placeholder="ابحث: عطر، كريم..." />
+        <button id="cart-toggle" class="cart-btn" aria-haspopup="dialog" aria-controls="cart" aria-expanded="false">
+          🛒 <span id="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+    <nav class="container top-nav" aria-label="مرشحات">
+      <div class="controls">
+        <div class="control">
+          <label for="category-filter">الفئة</label>
+          <select id="category-filter">
+            <option value="all">كل الفئات</option>
+            <option value="عطور">عطور</option>
+            <option value="عناية بالوجه">عناية بالوجه</option>
+            <option value="عناية بالجسم">عناية بالجسم</option>
+            <option value="مكياج">مكياج</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="sort-select">ترتيب</label>
+          <select id="sort-select">
+            <option value="default">الأحدث</option>
+            <option value="price-asc">الأرخص أولًا</option>
+            <option value="price-desc">الأغلى أولًا</option>
+          </select>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="container" role="main">
+    <section aria-labelledby="grid-title">
+      <h2 id="grid-title" class="sr-only">قائمة المنتجات</h2>
+      <section id="products" class="products-grid"></section>
+    </section>
+  </main>
+
+  <aside id="cart" class="cart hidden" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <h2 id="cart-title">سلة التسوق</h2>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-summary">
+      <div>المجموع: <strong id="cart-total">0 د.ج</strong></div>
+      <button id="checkout-btn" class="primary">إتمام الطلب</button>
+      <button id="clear-cart" class="muted">تفريغ السلة</button>
+    </div>
+  </aside>
+
+  <div id="product-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-body" role="document">
+      <button id="modal-close" class="close" aria-label="إغلاق">✖</button>
+      <div class="modal-content">
+        <img id="modal-image" src="" alt="" loading="lazy">
+        <div class="modal-info">
+          <h3 id="modal-title"></h3>
+          <p id="modal-desc"></p>
+          <div class="price" id="modal-price"></div>
+          <div class="modal-actions">
+            <label for="modal-qty">الكمية</label>
+            <input id="modal-qty" type="number" value="1" min="1">
+            <button id="add-to-cart" class="primary">أضف للسلة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <p>© <span id="year"></span> متجر Arvia — جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Arvia Shop",
+    "image": "images/icon.png",
+    "address": { "@type": "PostalAddress", "addressCountry": "DZ" },
+    "url": "",
+    "sameAs": []
+  }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
